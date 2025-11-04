@@ -1,0 +1,87 @@
+{
+  "project": {
+    "name": "e-Ops 竞品智能监控 Agent",
+    "version": "0.1.0",
+    "description": "B端电商运营竞品监控 Agent - MVP PoC",
+    "persona": "电商公司运营经理（如某坚果品牌天猫店运营）"
+  },
+  "llm": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "temperature": 0.3,
+    "max_tokens": 3000,
+    "api_key_env": "OPENAI_API_KEY"
+  },
+  "monitoring": {
+    "products": [
+      {
+        "product_id": "SKU_001_NUTS_MIX",
+        "my_sku": "品牌坚果混合装30包（我方产品）",
+        "my_price": 99.0,
+        "cost_baseline": 75.0,
+        "competitors": [
+          {
+            "name": "竞品A旗舰店",
+            "url": "http://localhost:8501",
+            "notes": "使用 mock_server.py 模拟的竞品商品页面，包含完整的价格、库存、促销等信息"
+          }
+        ],
+        "alert_rules": {
+          "price_change_threshold": 0.05,
+          "stock_low_threshold": 100,
+          "promo_keywords": [
+            "促销",
+            "满减",
+            "折扣",
+            "买赠",
+            "双11",
+            "预热"
+          ]
+        }
+      }
+    ],
+    "check_interval_minutes": 60,
+    "data_schema": {
+      "price": "float",
+      "stock_status": "string",
+      "promo_text": "string",
+      "sales_volume": "int",
+      "review_count": "int",
+      "rating": "float"
+    }
+  },
+  "storage": {
+    "type": "sqlite",
+    "path": "data/competitor_monitor.db",
+    "backup_enabled": true,
+    "retention_days": 90
+  },
+  "notifications": {
+    "enabled": true,
+    "channels": [
+      "terminal"
+    ],
+    "terminal": {
+      "enabled": true
+    },
+    "feishu": {
+      "enabled": false,
+      "webhook_url_env": "FEISHU_WEBHOOK_URL"
+    },
+    "dingtalk": {
+      "enabled": false,
+      "webhook_url_env": "DINGTALK_WEBHOOK_URL"
+    }
+  },
+  "logging": {
+    "level": "INFO",
+    "file": "logs/competitor_monitor.log",
+    "max_file_size_mb": 10,
+    "backup_count": 5
+  },
+  "agent": {
+    "max_iterations": 15,
+    "timeout_seconds": 600,
+    "retry_attempts": 3
+  }
+}
